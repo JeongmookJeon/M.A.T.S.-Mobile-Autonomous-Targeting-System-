@@ -13,7 +13,7 @@
 ## ⚙️ 시스템 아키텍처 및 데이터 흐름 (Data Flow)
 
 ### 1. M.A.T.S Data Flow
-![M.A.T.S Data Flow](./img/image_url_1.jpg) <!-- 슬라이드6.jpg가 들어갈 위치 -->
+[M.A.T.S Data Flow](./img/image_url_1.jpg) 
 
 | 모듈 | 상세 동작 설명 |
 | :--- | :--- |
@@ -26,8 +26,7 @@
 | **VGA** | 처리된 결과물을 'ENEMY DETECT !!' 등 최종 경고 화면과 함께 디스플레이로 출력합니다. |
 
 ### 2. 전체 Block Diagram
-![전체 Block Diagram](./img/image_url_2.jpg) <!-- 슬라이드7.JPG가 들어갈 위치 -->
-
+[전체 Block Diagram](./img/image_url_2.jpg)
 | 구성 요소 | 상세 동작 설명 |
 | :--- | :--- |
 | **TOP & Hand Shake** | 각 하드웨어 블록은 VALID 신호를 통한 Hand Shake 방식으로 픽셀 데이터를 동기화하여 전송합니다. |
@@ -41,13 +40,13 @@
 ## 🛠 핵심 모듈 상세 설명
 
 ### 1. Drone_Detector (드론 탐지 모듈)
-![Drone_Detector Block Diagram](./img/image_url_3.jpg) <!-- 슬라이드9.jpg가 들어갈 위치 -->
+[Drone_Detector Block Diagram](./img/image_url_3.jpg) 
 
 | 구성 요소 | 상세 동작 설명 |
 | :--- | :--- |
 | **동작 원리** | Pixel Data를 분석하여 해당 객체의 Type(적·아)을 식별하고, Pixel Addr을 바탕으로 화면을 Grid로 분할하여 Pixel을 누적함으로써 Grid 위치를 산출합니다. 이후 Type과 Grid Addr을 종합하여 바운딩 박스 크기 및 중앙 좌표(Target W, H / Center X, Y)를 생성해 UI_Generator로 전달합니다. |
 
-![Drone_Detector 모듈 별 동작 설명](./img/image_url_4.jpg) <!-- 슬라이드10.jpg가 들어갈 위치 -->
+[Drone_Detector 모듈 별 동작 설명](./img/image_url_4.jpg)
 
 | 순서 | 모듈명 | 상세 동작 설명 |
 | :--- | :--- | :--- |
@@ -56,13 +55,13 @@
 | **3** | **Posit_Size** | 생성된 Grid를 바탕으로 객체의 Bounding Box Outline을 잡고, 이를 기준으로 Center coordinate(중심 좌표)를 추출하여 출력합니다. |
 
 ### 2. UI_Generator (UI 생성 모듈)
-![UI_Generator Block Diagram](./img/image_url_5.jpg) <!-- 슬라이드11.JPG가 들어갈 위치 -->
+[UI_Generator Block Diagram](./img/image_url_5.jpg) 
 
 | 구성 요소 | 상세 동작 설명 |
 | :--- | :--- |
 | **동작 원리** | Drone_Detector 모듈로부터 넘겨받은 중심 좌표, 크기, 종류 정보(Target_W, H / Center_X, Y / TYPE)를 입력받아 화면 출력을 위한 Bounding Box Border와 경고 Text 출력 명령(Instruction)을 생성합니다. 생성된 명령을 점선 테두리와 문자에 해당하는 실제 Pixel Coordinate로 변환하여 출력합니다. |
 
-![UI_Generator 모듈 별 동작 설명](./img/image_url_6.jpg) <!-- 슬라이드12.jpg가 들어갈 위치 -->
+[UI_Generator 모듈 별 동작 설명](./img/image_url_6.jpg) 
 
 | 순서 | 모듈명 | 상세 동작 설명 |
 | :--- | :--- | :--- |
@@ -72,13 +71,13 @@
 | **4** | **Pixel_render** | Instruction을 해독하여 점선 테두리 및 문자를 구성하는 각 점의 Pixel Coordinate 값으로 최종 변환하여 출력합니다. |
 
 ### 3. UI_Framebuffer (UI 프레임 버퍼 모듈)
-![UI_FrameBuffer Block Diagram](./img/image_url_7.jpg) <!-- 슬라이드13.JPG가 들어갈 위치 -->
+[UI_FrameBuffer Block Diagram](./img/image_url_7.jpg) 
 
 | 구성 요소 | 상세 동작 설명 |
 | :--- | :--- |
 | **동작 원리** | 적·아군 정보 및 UI 좌표를 입력받아 메모리 효율을 위해 12-bit RGB를 2-bit 데이터로 압축 변환하여 Bitmap_BRAM에 저장합니다. 이후 정보에 따라 원본 CAM 영상 또는 UI 오버레이를 선택(SCREEN_MUX)하여 디스플레이로 출력하며, 출력된 픽셀 단위로 데이터를 즉시 초기화(Clear)하여 잔상을 방지합니다. |
 
-![UI_FrameBuffer 모듈 별 동작 설명](./img/image_url_8.jpg) <!-- 슬라이드14.jpg가 들어갈 위치 -->
+[UI_FrameBuffer 모듈 별 동작 설명](./img/image_url_8.jpg) -->
 
 | 순서 | 모듈명 | 상세 동작 설명 |
 | :--- | :--- | :--- |
@@ -91,7 +90,7 @@
 ## ✅ 검증 (Verification)
 
 ### 1. UVM 기반 검증 (Drone_Detector)
-![Drone_Detector UVM Verification 1](./img/image_url_9.jpg) <!-- 슬라이드21.jpg가 들어갈 위치 -->
+![Drone_Detector UVM Verification 1](./img/image_url_9.jpg) 
 
 | 구성 요소 | 상세 동작 설명 |
 | :--- | :--- |
@@ -99,7 +98,7 @@
 | **Random Transaction** | 드론 타입(적/아군), 드론 크기(20~60 Pixel), 드론 좌표(320x240 내 임의 위치)를 무작위로 생성하여 100회 주입하는 테스트를 수행합니다. |
 | **Driver Log Capture** | 주입된 트랜잭션 정보(`Type=0, Pos=(212,74), Size=39x28`)를 Log로 기록하여 검증의 기준 데이터로 활용합니다. |
 
-![Drone_Detector UVM Verification 2](./img/image_url_10.jpg) <!-- 슬라이드22.jpg가 들어갈 위치 -->
+[Drone_Detector UVM Verification 2](./img/image_url_10.jpg) 
 
 | 구성 요소 | 상세 동작 설명 |
 | :--- | :--- |
